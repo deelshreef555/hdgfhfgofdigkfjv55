@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Recharge Simulator</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+.header{
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+  border-bottom:1px solid #333;
+}
+
+.balance{
+  text-align:center;
+  margin:15px;
+  font-size:20px;
+  color:#fe2c55;
+}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:15px;
+}
+
+.card{
+  background:#1c1c1c;
+  padding:15px;
+  margin:10px 0;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+button{
+  background:#fe2c55;
+  border:none;
+  padding:10px 15px;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.loader{
+  display:none;
+  text-align:center;
+  margin-top:20px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:0.3}
+  50%{opacity:1}
+  100%{opacity:0.3}
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  background:#222;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  opacity:0;
+  transition:0.3s;
+}
+
+.popup.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Recharge Coins</div>
+
+<div class="balance">Balance: <span id="bal">100</span> Coins</div>
+
+<div class="container">
+
+<div class="card">
+  <span>70 Coins</span>
+  <button onclick="pay(70)">$0.99</button>
+</div>
+
+<div class="card">
+  <span>350 Coins</span>
+  <button onclick="pay(350)">$4.99</button>
+</div>
+
+<div class="card">
+  <span>700 Coins</span>
+  <button onclick="pay(700)">$9.99</button>
+</div>
+
+<div class="loader" id="loader">Processing Payment...</div>
+
+</div>
+
+<div class="popup" id="popup">
+  <h3>Success</h3>
+  <p>Coins Added Successfully</p>
+  <button onclick="closePop()">OK</button>
+</div>
+
+<script>
+
+let balance = 100;
+
+function pay(amount){
+  document.getElementById("loader").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("loader").style.display="none";
+
+    // fake balance animation
+    let target = balance + amount;
+    let interval = setInterval(()=>{
+      balance += 5;
+      document.getElementById("bal").innerText = balance;
+
+      if(balance >= target){
+        balance = target;
+        clearInterval(interval);
+      }
+    },30);
+
+    document.getElementById("popup").classList.add("show");
+
+  },2000);
+}
+
+function closePop(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
